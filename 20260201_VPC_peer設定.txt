@@ -6,7 +6,7 @@ show interface Ethernet1/4
 show lacp counters
 show lacp internal
 show log
-show cdp neighbors
+show cdp neighbor
 
 ----------------------------------------
 ■neos0
