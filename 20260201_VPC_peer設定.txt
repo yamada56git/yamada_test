@@ -1,0 +1,99 @@
+show vpc brief
+show port-channel summary
+show interface port-channel1
+show interface Ethernet1/3
+show interface Ethernet1/4
+show lacp counters
+show lacp internal
+show log
+show cdp neighbor
+
+----------------------------------------
+■neos0
+feature lacp
+feature vpc
+
+vlan 3702
+ name 192.168.40.0/24
+
+vpc domain 4
+peer-switch
+role priority 100
+peer-keepalive destination 192.168.102.130 source 192.168.102.129 vrf management
+auto-recovery
+
+vrf context management
+int mgmt0
+ip address 192.168.102.129/24
+no shut
+
+<vPC Peer-link>
+interface e1/3 - 4
+switchport
+switchport mode trunk
+switchport trunk allowed vlan 1, 3702
+channel-group 1 mode active
+no shut
+
+interface port-channel1
+switchport
+switchport mode trunk
+vpc peer-link
+
+<vPC member>
+int e1/5
+switchport
+switchport mode trunk
+switchport trunk allowed vlan 1, 3702
+channel-group 6 mode active
+no shut
+
+interface port-channel6
+vpc 6
+----------------------------------------
+■neos1
+feature lacp
+feature vpc
+
+vlan 3702
+ name 192.168.40.0/24
+
+vpc domain 4
+peer-switch
+role priority 200
+peer-keepalive destination 192.168.102.129 source 192.168.102.130 vrf management
+auto-recovery
+
+vrf context management
+int mgmt0
+ip address 192.168.102.130/24
+no shut
+
+<vPC Peer-link>
+interface e1/3 - 4
+switchport
+switchport mode trunk
+switchport trunk allowed vlan 3702
+channel-group 1 mode active
+no shut
+
+interface port-channel1
+switchport
+switchport mode trunk
+vpc peer-link
+
+<vPC member>
+int e1/5
+switchport
+switchport mode trunk
+switchport trunk allowed vlan 3702
+channel-group 6 mode active
+no shut
+
+interface port-channel6
+vpc 6
+
+
+
+
+
